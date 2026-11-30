@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Asignua\FilamentGdprRequests\DataMap;
 
+use Asignua\FilamentGdprRequests\Support\Keys;
 use Asignua\FilamentGdprRequests\Support\Pseudonym;
 
 /**
@@ -29,7 +30,7 @@ final readonly class Subject
     {
         $model = new ($this->root->model);
 
-        return $model->getKeyType() === 'int' && ctype_digit($this->id) && self::fitsInteger($this->id) ? (int) $this->id : $this->id;
+        return Keys::isInteger($model) && ctype_digit($this->id) && self::fitsInteger($this->id) ? (int) $this->id : $this->id;
     }
 
     /**
@@ -38,7 +39,7 @@ final readonly class Subject
      */
     public function overflows(): bool
     {
-        return is_string($this->keyValue()) && (new ($this->root->model))->getKeyType() === 'int' && ctype_digit($this->id);
+        return is_string($this->keyValue()) && Keys::isInteger(new ($this->root->model)) && ctype_digit($this->id);
     }
 
     /**

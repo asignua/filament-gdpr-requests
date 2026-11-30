@@ -2,6 +2,12 @@
 
 All notable changes to `asignua/filament-gdpr-requests` are documented here.
 
+## v1.2.0 - 2026-11-30
+
+- **UUID / ULID keys:** subjects and staff keyed by `HasUuids` / `HasUlids` / any string key work like integer ones (the columns were text already). A subject key for a `HasUuids` / `HasUlids` model is checked for its format before it reaches the database (a uuid column on Postgres would fail the transaction), and an upper-case UUID / ULID finds the lower-case key Laravel stores. A model whose `$keyType` is `integer` (not `int`) is treated as integer-keyed.
+- No migration; existing installs need nothing.
+- The suite also runs with UUID user keys (extra CI job), with a UUID-keyed subject in both runs.
+
 ## v1.1.0 - 2026-11-10
 
 - Requires Filament ^5.11.2; replaced deprecated Filament API calls: none needed in code (phpstan deprecation scan clean; constraint raised).

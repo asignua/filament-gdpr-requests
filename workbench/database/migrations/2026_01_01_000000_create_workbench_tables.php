@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Workbench\App\Models\User;
 
 /**
  * Staff users plus an invented shop: customers, orders (soft deletes), items, tickets (found by e-mail only),
@@ -14,6 +15,13 @@ return new class extends Migration
 {
     public function up(): void
     {
+        $uuid = User::usesUuidKeys();
+
+        // With UUID keys (FILAMENT_GDPR_REQUESTS_TEST_USER_KEY=uuid) Testbench's integer users table is replaced.
+        if ($uuid) {
+            Schema::dropIfExists('users');
+        }
+
         if (Schema::hasTable('users')) {
             // `testbench serve` ships its own users table; add what the demo needs to it.
             Schema::table('users', function (Blueprint $table): void {
@@ -21,8 +29,8 @@ return new class extends Migration
                 $table->boolean('is_active')->default(true);
             });
         } else {
-            Schema::create('users', function (Blueprint $table): void {
-                $table->id();
+            Schema::create('users', function (Blueprint $table) use ($uuid): void {
+                $uuid ? $table->uuid('id')->primary() : $table->id();
                 $table->string('name');
                 $table->string('email')->unique();
                 $table->string('password');
@@ -103,6 +111,19 @@ return new class extends Migration
         Schema::create('member_notes', function (Blueprint $table): void {
             $table->id();
             $table->string('member_id', 26);
+            $table->string('body');
+        });
+
+        // A subject keyed by a UUID, and rows that point at it.
+        Schema::create('patrons', function (Blueprint $table): void {
+            $table->uuid('id')->primary();
+            $table->string('name');
+            $table->string('email')->nullable();
+        });
+
+        Schema::create('patron_notes', function (Blueprint $table): void {
+            $table->id();
+            $table->foreignUuid('patron_id')->constrained('patrons');
             $table->string('body');
         });
 

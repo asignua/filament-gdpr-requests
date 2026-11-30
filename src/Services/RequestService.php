@@ -16,6 +16,7 @@ use Asignua\FilamentGdprRequests\Models\GdprRequest;
 use Asignua\FilamentGdprRequests\Support\Deadline;
 use Asignua\FilamentGdprRequests\Support\Environment;
 use Asignua\FilamentGdprRequests\Support\Gates;
+use Asignua\FilamentGdprRequests\Support\Keys;
 use Asignua\FilamentGdprRequests\Support\Pseudonym;
 use Asignua\FilamentGdprRequests\Support\Sql;
 use Carbon\CarbonInterface;
@@ -380,23 +381,39 @@ final class RequestService
         }
 
         $prototype = new ($root->model);
-        $integer = $prototype->getKeyType() === 'int';
+        $integer = Keys::isInteger($prototype);
+        $candidates = [$id];
 
         if ($integer) {
             $id = ltrim($id, '0') ?: '0';
+            $candidates = [$id];
 
             // Past the range there is nothing to ask the database: Postgres would fail the whole transaction, and an
             // unsigned MariaDB key is found and then comes back clamped to the top of the range, as somebody else's row.
             if (!ctype_digit($id) || !Subject::fitsInteger($id)) {
                 throw GdprException::translated('subject_not_found');
             }
+        } elseif (!Keys::fits($prototype, $id)) {
+            // Not a UUID / ULID for a model that only has those: it can not be a key, and must not reach a uuid column.
+            throw GdprException::translated('subject_not_found');
+        } elseif (Keys::format($prototype) !== null && strtolower($id) !== $id) {
+            // HasUuids / HasUlids write lower case; a key pasted in upper case is the same key.
+            $candidates[] = strtolower($id);
         }
 
-        try {
-            // The base builder: the model would cast the key to int before anyone could compare it.
-            $key = $root->model::query()->withoutGlobalScopes()->whereKey($id)->toBase()->value($prototype->getKeyName());
-        } catch (QueryException) {
-            $key = null; // the value does not even fit the column
+        $key = null;
+
+        foreach ($candidates as $candidate) {
+            try {
+                // The base builder: the model would cast the key to int before anyone could compare it.
+                $key = $root->model::query()->withoutGlobalScopes()->whereKey($candidate)->toBase()->value($prototype->getKeyName());
+            } catch (QueryException) {
+                $key = null; // the value does not even fit the column
+            }
+
+            if ($key !== null) {
+                break;
+            }
         }
 
         if (!is_scalar($key) || ($integer && (string) $key !== $id)) {

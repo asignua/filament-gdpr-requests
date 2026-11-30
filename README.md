@@ -329,6 +329,14 @@ Publish with `php artisan vendor:publish --tag=filament-gdpr-requests-config`. T
 Tables are `gdpr_requests`, `gdpr_request_events`, `gdpr_request_steps`, `gdpr_request_exports` and `gdpr_runs` (no prefix).
 The plugin's JSON columns are written without Unicode escaping.
 
+### UUID / ULID keys
+
+Subjects and staff may be keyed by integers, UUIDs (`HasUuids`), ULIDs (`HasUlids`) or any other string: the subject key,
+the assignee and every "done by" column are `string(64)` and keys are compared as text, so nothing needs to be configured
+and existing installs need no migration. A key typed for a `HasUuids` / `HasUlids` subject must be a well-formed UUID /
+ULID (anything else is "no such record" without asking the database), and one pasted in upper case finds the row stored
+in lower case. The tables of your data map may use UUID keys too.
+
 ## Activity Log Plus (optional)
 
 If [asignua/filament-activity-log-plus](https://github.com/asignua/filament-activity-log-plus) (spatie activitylog) is
