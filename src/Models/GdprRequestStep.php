@@ -6,8 +6,8 @@ namespace Asignua\FilamentGdprRequests\Models;
 
 use Asignua\FilamentGdprRequests\Enums\StepStatus;
 use Asignua\FilamentGdprRequests\Erasure\Failures;
-use Illuminate\Database\Eloquent\Model;
 use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Model;
 
 /**
  * @property int $id

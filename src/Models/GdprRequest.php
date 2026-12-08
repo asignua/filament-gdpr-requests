@@ -9,10 +9,10 @@ use Asignua\FilamentGdprRequests\Enums\RequestChannel;
 use Asignua\FilamentGdprRequests\Enums\RequestStatus;
 use Asignua\FilamentGdprRequests\Enums\RequestType;
 use Asignua\FilamentGdprRequests\Support\Deadline;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Carbon\CarbonInterface;
 
 /**
  * @property int $id

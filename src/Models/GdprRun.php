@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Asignua\FilamentGdprRequests\Models;
 
 use Asignua\FilamentGdprRequests\Casts\UnescapedJson;
-use Illuminate\Database\Eloquent\Model;
 use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Model;
 
 /**
  * One row per run of a maintenance command (retention, prune, remind), dry runs included.

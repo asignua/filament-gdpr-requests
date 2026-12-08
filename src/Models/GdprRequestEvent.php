@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Asignua\FilamentGdprRequests\Models;
 
 use Asignua\FilamentGdprRequests\Casts\UnescapedJson;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Carbon\CarbonInterface;
 
 /**
  * @property int $id
