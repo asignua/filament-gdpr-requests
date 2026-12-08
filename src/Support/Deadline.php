@@ -14,7 +14,7 @@ use Illuminate\Support\Carbon;
  */
 final class Deadline
 {
-    public static function initial(CarbonInterface $received): Carbon
+    public static function initial(CarbonInterface $received): CarbonInterface
     {
         return Carbon::instance($received)->addMonthsNoOverflow(1)->endOfDay();
     }
@@ -22,7 +22,7 @@ final class Deadline
     /**
      * The extended deadline: one month plus $extraMonths, counted from the day of receipt (not from the old deadline).
      */
-    public static function extended(CarbonInterface $received, int $extraMonths): Carbon
+    public static function extended(CarbonInterface $received, int $extraMonths): CarbonInterface
     {
         return Carbon::instance($received)->addMonthsNoOverflow(1 + $extraMonths)->endOfDay();
     }

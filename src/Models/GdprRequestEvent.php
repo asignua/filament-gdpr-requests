@@ -7,7 +7,7 @@ namespace Asignua\FilamentGdprRequests\Models;
 use Asignua\FilamentGdprRequests\Casts\UnescapedJson;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 /**
  * @property int $id
@@ -15,7 +15,7 @@ use Illuminate\Support\Carbon;
  * @property string $event
  * @property string|null $actor_id
  * @property array<string, mixed>|null $context
- * @property Carbon $created_at
+ * @property CarbonInterface $created_at
  */
 class GdprRequestEvent extends Model
 {

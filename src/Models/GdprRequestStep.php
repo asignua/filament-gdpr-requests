@@ -7,7 +7,7 @@ namespace Asignua\FilamentGdprRequests\Models;
 use Asignua\FilamentGdprRequests\Enums\StepStatus;
 use Asignua\FilamentGdprRequests\Erasure\Failures;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 /**
  * @property int $id
@@ -23,7 +23,7 @@ use Illuminate\Support\Carbon;
  * @property string|null $detail
  * @property string|null $fingerprint
  * @property string|null $error
- * @property Carbon|null $finished_at
+ * @property CarbonInterface|null $finished_at
  */
 class GdprRequestStep extends Model
 {

@@ -12,7 +12,7 @@ use Asignua\FilamentGdprRequests\Support\Deadline;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 /**
  * @property int $id
@@ -31,26 +31,26 @@ use Illuminate\Support\Carbon;
  * @property string|null $message
  * @property string|null $notes
  * @property string|null $assignee_id
- * @property Carbon $received_at
- * @property Carbon $due_at
- * @property Carbon|null $extended_at
+ * @property CarbonInterface $received_at
+ * @property CarbonInterface $due_at
+ * @property CarbonInterface|null $extended_at
  * @property string|null $extension_reason
- * @property Carbon|null $identity_verified_at
+ * @property CarbonInterface|null $identity_verified_at
  * @property string|null $identity_verified_by
  * @property string|null $identity_note
- * @property Carbon|null $erasure_confirmed_at
+ * @property CarbonInterface|null $erasure_confirmed_at
  * @property string|null $erasure_confirmed_by
  * @property array<string, mixed>|null $erasure_plan
- * @property Carbon|null $erasure_started_at
+ * @property CarbonInterface|null $erasure_started_at
  * @property string|null $erasure_started_by
- * @property Carbon|null $erasure_heartbeat_at
- * @property Carbon|null $erasure_finished_at
- * @property Carbon|null $refused_at
+ * @property CarbonInterface|null $erasure_heartbeat_at
+ * @property CarbonInterface|null $erasure_finished_at
+ * @property CarbonInterface|null $refused_at
  * @property string|null $refusal_reason
- * @property Carbon|null $closed_at
- * @property Carbon|null $details_purged_at
- * @property Carbon|null $reminded_due_at
- * @property Carbon|null $reminded_overdue_at
+ * @property CarbonInterface|null $closed_at
+ * @property CarbonInterface|null $details_purged_at
+ * @property CarbonInterface|null $reminded_due_at
+ * @property CarbonInterface|null $reminded_overdue_at
  */
 class GdprRequest extends Model
 {
@@ -137,7 +137,7 @@ class GdprRequest extends Model
         return $this->status->isOpen() && $this->effectiveDueAt()->isPast();
     }
 
-    public function effectiveDueAt(): Carbon
+    public function effectiveDueAt(): CarbonInterface
     {
         return $this->due_at;
     }

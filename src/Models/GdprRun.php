@@ -6,7 +6,7 @@ namespace Asignua\FilamentGdprRequests\Models;
 
 use Asignua\FilamentGdprRequests\Casts\UnescapedJson;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 /**
  * One row per run of a maintenance command (retention, prune, remind), dry runs included.
@@ -15,8 +15,8 @@ use Illuminate\Support\Carbon;
  * @property string $command
  * @property bool $dry_run
  * @property array<string, mixed>|null $summary
- * @property Carbon $started_at
- * @property Carbon|null $finished_at
+ * @property CarbonInterface $started_at
+ * @property CarbonInterface|null $finished_at
  */
 class GdprRun extends Model
 {

@@ -2,6 +2,12 @@
 
 All notable changes to `asignua/filament-gdpr-requests` are documented here.
 
+## v1.2.1 - 2026-12-08
+
+- Fix: apps that call `Date::use(CarbonImmutable::class)` got a TypeError on the request pages (`GdprRequest::effectiveDueAt()` declared `Illuminate\Support\Carbon`). Date types are now `Carbon\CarbonInterface` (method signatures, `Deadline` and the model annotations). Thanks to @l4houx for the report (#1).
+- The test suite also runs with immutable dates (extra CI step).
+- Upgrading: Composer bump, nothing to change.
+
 ## v1.2.0 - 2026-11-30
 
 - **UUID / ULID keys:** subjects and staff keyed by `HasUuids` / `HasUlids` / any string key work like integer ones (the columns were text already). A subject key for a `HasUuids` / `HasUlids` model is checked for its format before it reaches the database (a uuid column on Postgres would fail the transaction), and an upper-case UUID / ULID finds the lower-case key Laravel stores. A model whose `$keyType` is `integer` (not `int`) is treated as integer-keyed.

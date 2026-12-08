@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
+use Carbon\CarbonInterface;
 
 /**
  * @property int $id
@@ -22,8 +22,8 @@ use Illuminate\Support\Carbon;
  * @property string|null $created_by
  * @property int $downloads
  * @property string|null $error
- * @property Carbon|null $expires_at
- * @property Carbon|null $removed_at
+ * @property CarbonInterface|null $expires_at
+ * @property CarbonInterface|null $removed_at
  */
 class GdprRequestExport extends Model
 {
